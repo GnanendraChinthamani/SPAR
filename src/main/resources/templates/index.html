@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SPAR Password System</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .form-group { margin: 15px 0; }
+        input[type="text"], input[type="password"] { width: 300px; padding: 8px; }
+        button { padding: 10px 20px; margin: 5px; }
+        .result { margin: 20px 0; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>SPAR Password Protection System</h1>
+    
+    <form th:object="${passwordRequest}" method="post">
+        <div class="form-group">
+            <label>Password:</label><br>
+            <input type="password" th:field="*{password}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Encoded Password (for verification):</label><br>
+            <input type="text" th:field="*{encodedPassword}">
+        </div>
+        
+        <button type="submit" formaction="/encode">Encode Password</button>
+        <button type="submit" formaction="/verify">Verify Password</button>
+    </form>
+    
+    <div th:if="${result}" class="result">
+        <strong>Encoded Result:</strong> <span th:text="${result}"></span>
+    </div>
+    
+    <div th:if="${verification}" class="result">
+        <strong>Verification:</strong> <span th:text="${verification}"></span>
+    </div>
+</body>
+</html>
